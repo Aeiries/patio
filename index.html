@@ -185,6 +185,72 @@
       .bigbtn[data-go="view-helps"] .ic { background: #ffffff; color: #9c3d06; }
       .bigbtn[data-go="view-helps"] .d { color: rgba(255, 255, 255, 0.95); }
       .bigbtn[data-go]:active { filter: brightness(0.93); }
+      .bigbtn[data-go="view-exercises"] { background: #7b2d8b; border-color: #5c1d68; color: #ffffff; box-shadow: var(--shadow); }
+      .bigbtn[data-go="view-exercises"] .ic { background: #ffffff; color: #5c1d68; }
+      .bigbtn[data-go="view-exercises"] .d { color: rgba(255, 255, 255, 0.95); }
+
+      /* ---------- saying card ---------- */
+      .saying-card {
+        background: linear-gradient(135deg, #fff8e1, #e3f2fd 55%, #f3e5f5);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.3rem 1.3rem 1.35rem;
+        margin-bottom: 1.1rem;
+        box-shadow: var(--shadow);
+        text-align: center;
+      }
+      @media (prefers-color-scheme: dark) {
+        .saying-card { background: linear-gradient(135deg, #3a3418, #1e3a5f 55%, #3a2145); }
+      }
+      :root[data-theme="dark"] .saying-card { background: linear-gradient(135deg, #3a3418, #1e3a5f 55%, #3a2145); }
+      :root[data-theme="light"] .saying-card { background: linear-gradient(135deg, #fff8e1, #e3f2fd 55%, #f3e5f5); }
+      .saying-card .saying-text {
+        font-size: 1.45rem; font-weight: 800; line-height: 1.4; color: var(--ink);
+      }
+
+      /* ---------- exercises ---------- */
+      .exbtn {
+        display: block; width: 100%;
+        text-align: left;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.1rem 1.25rem;
+        margin-bottom: 0.8rem;
+        color: var(--ink);
+        box-shadow: var(--shadow);
+        min-height: 4.6rem;
+      }
+      .exbtn:active { background: var(--surface-2); }
+      .exbtn .t { font-size: 1.28rem; font-weight: 800; display: block; line-height: 1.25; }
+      .exbtn .d { font-size: 1.02rem; color: var(--ink-soft); display: block; margin-top: 0.15rem; }
+      .ex-stage { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 0.6rem; }
+      .ex-circle {
+        width: 11rem; height: 11rem; border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #ffecb3, #81d4fa 55%, #42a5f5);
+        transform: scale(1);
+        margin: 1.2rem 0 0.6rem;
+      }
+      .ex-phase { font-size: 2rem; font-weight: 800; line-height: 1.25; min-height: 1.3em; margin-top: 0.8rem; }
+      .ex-sub { font-size: 1.15rem; color: var(--ink-soft); min-height: 1.5em; margin-top: 0.3rem; max-width: 26rem; }
+      .ex-count { font-size: 4.2rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; min-height: 1.15em; }
+      .ex-step-text { font-size: 1.6rem; font-weight: 800; line-height: 1.4; margin-top: 1rem; max-width: 28rem; }
+      .ex-hands { display: flex; gap: 2.2rem; margin-top: 1.4rem; }
+      .ex-hand {
+        width: 6.5rem; height: 6.5rem; border-radius: 50%;
+        border: 3px solid var(--line);
+        background: var(--surface);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.3rem; font-weight: 800; color: var(--muted);
+        transition: transform 0.5s ease, background 0.5s ease, color 0.5s ease;
+      }
+      .ex-hand.pulse { transform: scale(1.18); background: #ffd21f; color: #3d2e00; border-color: #d9a400; }
+      .ex-finger-row { display: flex; gap: 0.45rem; margin-top: 1.2rem; }
+      .ex-finger {
+        width: 2.4rem; border-radius: 999px 999px 14px 14px;
+        background: var(--surface-2); border: 2px solid var(--line);
+      }
+      .ex-finger.lit { background: #ffd21f; border-color: #d9a400; }
 
       /* ---------- battery ---------- */
       .battery-box {
@@ -462,6 +528,10 @@
           </button>
         </div>
 
+        <div class="saying-card">
+          <p class="saying-text" id="sayingText"></p>
+        </div>
+
         <button class="bigbtn" data-go="view-reset">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20C5 10 12 4 20 4c0 8-4 15-13 16"/><path d="M5 20c2.5-5.5 6-9 10.5-11"/></svg></span>
           <span><span class="t">Patio reset</span><span class="d">Breathe, a timer, and TikTok</span></span>
@@ -475,6 +545,11 @@
         <button class="bigbtn" data-go="view-thoughts">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
           <span><span class="t">Get a thought out</span><span class="d">Somewhere for thoughts to land</span></span>
+        </button>
+
+        <button class="bigbtn" data-go="view-exercises">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5c-2 1.8-2 4.7 0 6.5"/><path d="M14.5 3.5c2 1.8 2 4.7 0 6.5"/><path d="M12 10v3"/><path d="M5 21c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/><circle cx="12" cy="13" r="1.6"/></svg></span>
+          <span><span class="t">Exercises</span><span class="d">Calming things to do, one step at a time</span></span>
         </button>
 
         <button class="bigbtn" data-go="view-cards">
@@ -602,6 +677,43 @@
             <button class="addbtn" id="doesntAdd">Add</button>
           </div>
         </section>
+      </section>
+
+      <!-- ================= EXERCISES LIST ================= -->
+      <section class="view" id="view-exercises">
+        <button class="backbtn" data-go="view-home">‹ Back</button>
+        <h2>Exercises</h2>
+        <p class="soft" style="margin-bottom:1.1rem;">Pick one, or don't. Stop any time — there's nothing to finish and nothing is kept track of.</p>
+        <div id="exerciseList"></div>
+      </section>
+
+      <!-- ================= EXERCISE RUNNER ================= -->
+      <section class="view" id="view-exercise">
+        <button class="backbtn" id="exBackBtn">‹ Back to exercises</button>
+        <h2 id="exTitle">Exercise</h2>
+        <div class="ex-stage">
+          <div class="ex-circle" id="exCircle" style="display:none;" aria-hidden="true"></div>
+          <div class="ex-hands" id="exHands" style="display:none;" aria-hidden="true">
+            <div class="ex-hand" id="exHandL">Left</div>
+            <div class="ex-hand" id="exHandR">Right</div>
+          </div>
+          <div class="ex-finger-row" id="exFingers" style="display:none;" aria-hidden="true">
+            <div class="ex-finger" style="height:3.4rem;"></div>
+            <div class="ex-finger" style="height:4.6rem;"></div>
+            <div class="ex-finger" style="height:5.2rem;"></div>
+            <div class="ex-finger" style="height:4.8rem;"></div>
+            <div class="ex-finger" style="height:3.8rem;"></div>
+          </div>
+          <p class="ex-count" id="exCount" style="display:none;"></p>
+          <p class="ex-phase" id="exPhase"></p>
+          <p class="ex-sub" id="exSub"></p>
+          <p class="ex-step-text" id="exStepText" style="display:none;"></p>
+        </div>
+        <div class="stack">
+          <button class="primary" id="exStartBtn">Start</button>
+          <button class="secondary" id="exNextBtn" style="display:none;">Next</button>
+          <button class="secondary" id="exDoneBtn" style="display:none;">That's enough</button>
+        </div>
       </section>
 
       <!-- ================= SETTINGS ================= -->
@@ -761,6 +873,7 @@
         var currentView = "view-home";
         function showView(id) {
           if (id !== "view-reset") stopTimer();
+          if (id !== "view-exercise" && typeof stopExercise === "function") stopExercise();
           var views = document.querySelectorAll(".view");
           for (var i = 0; i < views.length; i++) views[i].classList.remove("on");
           document.getElementById(id).classList.add("on");
@@ -1131,6 +1244,332 @@
             showView("view-home");
           });
         });
+
+        /* ---------- saying (changes every 8 hours) ---------- */
+        var SAYINGS = [
+          "Rest is not a reward for finishing. Rest is part of the work.",
+          "You don't have to be okay today.",
+          "Small is not nothing.",
+          "Nothing about you needs fixing today.",
+          "Your worth is not measured by what you got done.",
+          "It's okay to do today on low power.",
+          "You are not behind. You are recovering.",
+          "Quiet counts as doing something.",
+          "You are allowed to take up the whole couch.",
+          "Needing less noise is not being difficult.",
+          "Your pace is a real pace.",
+          "Done badly still counts. Not done is okay too.",
+          "You don't owe anyone a performance of fine.",
+          "Resting is not the same as giving up.",
+          "Your brain is not broken. It's tired.",
+          "It's okay if today is a small day.",
+          "You can stop mid-sentence, mid-task, mid-anything.",
+          "Comfort is a need, not a treat.",
+          "You are doing a hard thing by getting through ordinary days.",
+          "Nothing is expected of you in this moment.",
+          "Soft and slow is a perfectly good speed.",
+          "You don't have to explain why you're tired.",
+          "One thing at a time. Or no things. Both are allowed.",
+          "Your feelings make sense, even the loud ones.",
+          "Being still is not the same as being stuck.",
+          "You are loved on your low-battery days too.",
+          "It's okay to want the world a little quieter.",
+          "Today does not need to be fixed. It just needs to be gotten through, gently."
+        ];
+        (function () {
+          var block = Math.floor(Date.now() / (8 * 60 * 60 * 1000));
+          var idx = ((block % SAYINGS.length) + SAYINGS.length) % SAYINGS.length;
+          document.getElementById("sayingText").textContent = SAYINGS[idx];
+        })();
+
+        /* ---------- exercises ---------- */
+        function breathPhases(list) {
+          return list.map(function (p) { return { label: p[0], secs: p[1], anim: p[2] }; });
+        }
+        var EXERCISES = [
+          {
+            id: "box", title: "Box breathing", helps: "for a racing mind", type: "breath", loop: true,
+            intro: "Follow the circle. Breathe in as it grows, out as it shrinks. Stop whenever you like.",
+            phases: breathPhases([["Breathe in", 4, "in"], ["Hold", 4, "hold"], ["Breathe out", 4, "out"], ["Hold", 4, "hold"]])
+          },
+          {
+            id: "slow478", title: "Slow breathing (4-7-8)", helps: "to help you settle and drift", type: "breath", loop: true,
+            intro: "Follow the circle. In for 4, hold for 7, out slowly for 8. Repeat as long as it helps.",
+            phases: breathPhases([["Breathe in", 4, "in"], ["Hold", 7, "hold"], ["Breathe out, slowly", 8, "out"]])
+          },
+          {
+            id: "longexhale", title: "Long exhale", helps: "when you need everything to slow down", type: "breath", loop: true,
+            intro: "Breathe in normally. Then let the breath out as slowly as you can, like a long, quiet sigh.",
+            phases: breathPhases([["Breathe in", 3, "in"], ["Breathe out, as slowly as you can", 8, "out"]])
+          },
+          {
+            id: "fingers", title: "5-finger breathing", helps: "something gentle for your hands to do", type: "steps", showFingers: true,
+            steps: [
+              { text: "Hold one hand up, fingers spread out, like a star.", finger: -1 },
+              { text: "With a finger from your other hand, slowly trace up your thumb. Breathe in as you go up.", finger: 0 },
+              { text: "Trace down the other side of your thumb. Breathe out as you go down.", finger: 0 },
+              { text: "Trace up your pointer finger. Breathe in.", finger: 1 },
+              { text: "Trace down. Breathe out.", finger: 1 },
+              { text: "Trace up your middle finger. Breathe in.", finger: 2 },
+              { text: "Trace down. Breathe out.", finger: 2 },
+              { text: "Trace up your ring finger. Breathe in.", finger: 3 },
+              { text: "Trace down. Breathe out.", finger: 3 },
+              { text: "Trace up your pinky finger. Breathe in.", finger: 4 },
+              { text: "Trace down. Breathe out.", finger: 4 },
+              { text: "That's all five. Do it again if it felt good — or stop here. Both are fine.", finger: -1 }
+            ]
+          },
+          {
+            id: "senses", title: "5-4-3-2-1 senses", helps: "when the room feels like too much", type: "steps",
+            steps: [
+              { text: "Look around. Name 5 things you can see. Out loud or in your head — either works." },
+              { text: "Now notice 4 things you can touch. The chair, your sleeve, the air, the ground." },
+              { text: "Listen for 3 things you can hear. Near or far, quiet counts." },
+              { text: "Notice 2 things you can smell. If nothing comes to mind, that's okay — move on." },
+              { text: "Last one: 1 thing you can taste. Even just the taste of your own mouth counts." },
+              { text: "That's the whole exercise. You're here, in this room, in this moment." }
+            ]
+          },
+          {
+            id: "butterfly", title: "Butterfly hug", helps: "a hug you can give yourself", type: "alternate",
+            intro: "Cross your arms over your chest, hands resting on your shoulders. Tap one side, then the other — left, right, left, right — slow and steady, like a heartbeat. Keep going as long as you want."
+          },
+          {
+            id: "wall", title: "Push the wall", helps: "for restless, buzzy energy", type: "phases", loop: false,
+            intro: "Stand facing a wall, palms flat on it, arms straight. Push like you're trying to move the wall. Push for 10, rest, repeat.",
+            phases: [
+              { label: "Push the wall", sub: "Push hard, like you're moving it", secs: 10 },
+              { label: "Rest", sub: "Arms down. Shake them loose.", secs: 6 },
+              { label: "Push the wall", sub: "Push hard, like you're moving it", secs: 10 },
+              { label: "Rest", sub: "Arms down. Shake them loose.", secs: 6 },
+              { label: "Push the wall", sub: "Last one. Push hard.", secs: 10 },
+              { label: "All done", sub: "Notice how your arms and shoulders feel now.", secs: 0 }
+            ]
+          },
+          {
+            id: "shake", title: "Shake it out", helps: "for a tight, tense body", type: "timed", secs: 30,
+            intro: "Shake your hands like you're shaking water off them. Then your arms. Then your shoulders, your legs, your whole body. Wiggly is good. Nobody's watching."
+          },
+          {
+            id: "cold", title: "Cold water reset", helps: "a quick reset when words aren't helping", type: "steps",
+            steps: [
+              { text: "Go to a sink. Turn the water cold — not freezing, just cold." },
+              { text: "Run the cold water over the insides of your wrists. Or splash cold water on your face." },
+              { text: "Stay there for a bit. The cold tells your body it's safe to settle." },
+              { text: "Dry off slowly. That's the whole thing. Go back to whatever feels easiest." }
+            ]
+          },
+          {
+            id: "hum", title: "Hum it out", helps: "for a busy, buzzing head", type: "timed", secs: 60,
+            intro: "Breathe in. As you breathe out, hum — low and steady, like a bee, for the whole out-breath. In, then hum out. The timer is quiet; nothing will beep."
+          },
+          {
+            id: "tense", title: "Tense and let go", helps: "to let a tense body soften", type: "phases", loop: false,
+            intro: "Squeeze one part of your body tight for 5 seconds, then drop it all at once. Feel the difference. One part at a time.",
+            phases: [
+              { label: "Shoulders up", sub: "Squeeze your shoulders up to your ears. Tight, tight.", secs: 5 },
+              { label: "Let go", sub: "Drop them. Feel them fall.", secs: 5 },
+              { label: "Squeeze your fists", sub: "Make tight fists. Squeeze hard.", secs: 5 },
+              { label: "Let go", sub: "Open your hands. Let your fingers be loose.", secs: 5 },
+              { label: "Scrunch your toes", sub: "Curl your toes tight, like making fists with your feet.", secs: 5 },
+              { label: "Let go", sub: "Release. Wiggle them a little.", secs: 5 },
+              { label: "Squeeze your whole face", sub: "Scrunch everything — eyes, nose, mouth. Tight.", secs: 5 },
+              { label: "Let go", sub: "Drop it all. Let your jaw hang loose.", secs: 5 },
+              { label: "All done", sub: "Your body did the work. Rest now.", secs: 0 }
+            ]
+          }
+        ];
+
+        var exListWrap = document.getElementById("exerciseList");
+        EXERCISES.forEach(function (ex) {
+          var b = document.createElement("button");
+          b.className = "exbtn";
+          b.innerHTML = '<span class="t">' + esc(ex.title) + '</span><span class="d">' + esc(ex.helps) + "</span>";
+          b.addEventListener("click", function () { openExercise(ex.id); });
+          exListWrap.appendChild(b);
+        });
+
+        var exEls = {
+          title: document.getElementById("exTitle"),
+          circle: document.getElementById("exCircle"),
+          hands: document.getElementById("exHands"),
+          handL: document.getElementById("exHandL"),
+          handR: document.getElementById("exHandR"),
+          fingers: document.getElementById("exFingers"),
+          count: document.getElementById("exCount"),
+          phase: document.getElementById("exPhase"),
+          sub: document.getElementById("exSub"),
+          stepText: document.getElementById("exStepText"),
+          start: document.getElementById("exStartBtn"),
+          next: document.getElementById("exNextBtn"),
+          done: document.getElementById("exDoneBtn")
+        };
+        var exState = null;
+        var exInt = null;
+
+        function stopExercise() {
+          if (exInt) { clearInterval(exInt); exInt = null; }
+          if (exState) exState.running = false;
+        }
+        function setCircle(anim, secs) {
+          var c = exEls.circle;
+          if (anim === "in") { c.style.transition = "transform " + secs + "s linear"; c.style.transform = "scale(1.3)"; }
+          else if (anim === "out") { c.style.transition = "transform " + secs + "s linear"; c.style.transform = "scale(1)"; }
+          else { c.style.transition = "transform 0.6s ease"; }
+        }
+        function freezeCircle() {
+          var c = exEls.circle;
+          var cur = window.getComputedStyle(c).transform;
+          c.style.transition = "none";
+          c.style.transform = cur;
+        }
+        function openExercise(id) {
+          stopExercise();
+          var ex = null;
+          EXERCISES.forEach(function (e) { if (e.id === id) ex = e; });
+          if (!ex) return;
+          exState = { ex: ex, running: false, phaseIdx: 0, remaining: 0, stepIdx: 0, totalLeft: 0, side: 0, sideLeft: 0 };
+          exEls.title.textContent = ex.title;
+          exEls.circle.style.display = ex.type === "breath" ? "" : "none";
+          exEls.circle.style.transition = "none";
+          exEls.circle.style.transform = "scale(1)";
+          exEls.hands.style.display = ex.type === "alternate" ? "" : "none";
+          exEls.handL.classList.remove("pulse");
+          exEls.handR.classList.remove("pulse");
+          exEls.fingers.style.display = ex.showFingers ? "" : "none";
+          exEls.count.style.display = "none";
+          exEls.stepText.style.display = "none";
+          exEls.start.style.display = "";
+          exEls.next.style.display = "none";
+          exEls.done.style.display = "none";
+          if (ex.type === "steps") {
+            exEls.phase.textContent = "";
+            exEls.sub.textContent = "";
+            showStep();
+            exEls.start.style.display = "none";
+            exEls.next.style.display = "";
+            exEls.done.style.display = "";
+          } else {
+            exEls.phase.textContent = "Ready when you are.";
+            exEls.sub.textContent = ex.intro || "";
+            exEls.start.textContent = "Start";
+          }
+          showView("view-exercise");
+        }
+        function lightFinger(n) {
+          var kids = exEls.fingers.children;
+          for (var i = 0; i < kids.length; i++) kids[i].classList.toggle("lit", i === n);
+        }
+        function showStep() {
+          var st = exState.ex.steps[exState.stepIdx];
+          exEls.stepText.style.display = "";
+          exEls.stepText.textContent = st.text;
+          if (exState.ex.showFingers) lightFinger(typeof st.finger === "number" ? st.finger : -1);
+          exEls.next.textContent = exState.stepIdx >= exState.ex.steps.length - 1 ? "Finish" : "Next";
+        }
+        function beginPhase() {
+          var ph = exState.ex.phases[exState.phaseIdx];
+          exState.remaining = ph.secs;
+          exEls.phase.textContent = ph.label;
+          exEls.sub.textContent = ph.sub || exState.ex.intro || "";
+          if (exState.ex.type === "breath") {
+            setCircle(ph.anim, ph.secs);
+            exEls.count.style.display = "";
+            exEls.count.textContent = Math.ceil(ph.secs);
+          } else {
+            exEls.count.style.display = ph.secs > 0 ? "" : "none";
+            exEls.count.textContent = ph.secs > 0 ? Math.ceil(ph.secs) : "";
+          }
+        }
+        function finishTimedPhases() {
+          stopExercise();
+          exEls.phase.textContent = "All done.";
+          exEls.sub.textContent = "Stop there, or start again — completely up to you.";
+          exEls.count.style.display = "none";
+          exEls.circle.style.transition = "transform 0.8s ease";
+          exEls.circle.style.transform = "scale(1)";
+          exEls.start.style.display = "";
+          exEls.start.textContent = "Start again";
+          exEls.done.style.display = "none";
+        }
+        function tickExercise() {
+          var st = exState, ex = st.ex;
+          if (!st.running) return;
+          if (ex.type === "breath" || ex.type === "phases") {
+            st.remaining -= 0.25;
+            if (st.remaining > 0) {
+              exEls.count.textContent = Math.ceil(st.remaining);
+              return;
+            }
+            st.phaseIdx++;
+            if (st.phaseIdx >= ex.phases.length) {
+              if (ex.loop) { st.phaseIdx = 0; beginPhase(); }
+              else finishTimedPhases();
+            } else beginPhase();
+          } else if (ex.type === "timed") {
+            st.totalLeft -= 0.25;
+            if (st.totalLeft <= 0) { finishTimedPhases(); return; }
+            exEls.count.textContent = Math.ceil(st.totalLeft);
+          } else if (ex.type === "alternate") {
+            st.sideLeft -= 0.25;
+            if (st.sideLeft <= 0) {
+              st.side = st.side === 0 ? 1 : 0;
+              st.sideLeft = 1.4;
+              exEls.handL.classList.toggle("pulse", st.side === 0);
+              exEls.handR.classList.toggle("pulse", st.side === 1);
+              exEls.phase.textContent = st.side === 0 ? "Left" : "Right";
+            }
+          }
+        }
+        exEls.start.addEventListener("click", function () {
+          if (!exState) return;
+          var st = exState, ex = st.ex;
+          if (st.running) {
+            st.running = false;
+            if (exInt) { clearInterval(exInt); exInt = null; }
+            if (ex.type === "breath") freezeCircle();
+            exEls.handL.classList.remove("pulse");
+            exEls.handR.classList.remove("pulse");
+            exEls.start.textContent = "Keep going";
+            exEls.sub.textContent = "Paused. Take all the time you need.";
+            return;
+          }
+          var fresh = exEls.start.textContent === "Start" || exEls.start.textContent === "Start again";
+          if (fresh) {
+            st.phaseIdx = 0;
+            st.totalLeft = ex.secs || 0;
+            st.side = 0; st.sideLeft = 0;
+            if (ex.type === "breath" || ex.type === "phases") beginPhase();
+            else if (ex.type === "timed") {
+              exEls.phase.textContent = ex.id === "shake" ? "Shake it out" : "Hum on each out-breath";
+              exEls.sub.textContent = ex.intro;
+              exEls.count.style.display = "";
+              exEls.count.textContent = Math.ceil(st.totalLeft);
+            } else if (ex.type === "alternate") {
+              exEls.sub.textContent = ex.intro;
+            }
+          } else if (ex.type === "breath") {
+            var ph = ex.phases[st.phaseIdx];
+            setCircle(ph.anim, Math.max(st.remaining, 0.3));
+            exEls.phase.textContent = ph.label;
+          }
+          st.running = true;
+          exEls.start.textContent = "Pause";
+          exEls.done.style.display = "";
+          if (exInt) clearInterval(exInt);
+          exInt = setInterval(tickExercise, 250);
+        });
+        exEls.next.addEventListener("click", function () {
+          if (!exState) return;
+          if (exState.stepIdx >= exState.ex.steps.length - 1) {
+            showView("view-exercises");
+            return;
+          }
+          exState.stepIdx++;
+          showStep();
+        });
+        exEls.done.addEventListener("click", function () { showView("view-exercises"); });
+        document.getElementById("exBackBtn").addEventListener("click", function () { showView("view-exercises"); });
 
         /* ---------- render all ---------- */
         function renderAll() {
