@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7d9b76">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+    <title>Patio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f1e4;
+        --bg-soft: #efe8d5;
+        --surface: #fffdf6;
+        --surface-2: #eef2e2;
+        --ink: #3c473a;
+        --ink-soft: #5d6c58;
+        --muted: #7d8a76;
+        --sage: #7d9b76;
+        --sage-deep: #4f6d49;
+        --sage-ink: #ffffff;
+        --sage-soft: #e2ebd6;
+        --line: #ddd5bf;
+        --warm: #e9dfc8;
+        --danger: #a05a48;
+        --danger-soft: #f3e2da;
+        --shadow: 0 2px 10px rgba(76, 92, 66, 0.10);
+        --radius: 22px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #22281f;
+          --bg-soft: #1c211a;
+          --surface: #2d352a;
+          --surface-2: #333d2f;
+          --ink: #e9eddd;
+          --ink-soft: #c3cdb4;
+          --muted: #9aa88f;
+          --sage: #93b189;
+          --sage-deep: #a9c79f;
+          --sage-ink: #22301f;
+          --sage-soft: #3a4736;
+          --line: #46523f;
+          --warm: #3a4130;
+          --danger: #d59a86;
+          --danger-soft: #4a342c;
+          --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #22281f;
+        --bg-soft: #1c211a;
+        --surface: #2d352a;
+        --surface-2: #333d2f;
+        --ink: #e9eddd;
+        --ink-soft: #c3cdb4;
+        --muted: #9aa88f;
+        --sage: #93b189;
+        --sage-deep: #a9c79f;
+        --sage-ink: #22301f;
+        --sage-soft: #3a4736;
+        --line: #46523f;
+        --warm: #3a4130;
+        --danger: #d59a86;
+        --danger-soft: #4a342c;
+        --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --bg: #f6f1e4;
+        --bg-soft: #efe8d5;
+        --surface: #fffdf6;
+        --surface-2: #eef2e2;
+        --ink: #3c473a;
+        --ink-soft: #5d6c58;
+        --muted: #7d8a76;
+        --sage: #7d9b76;
+        --sage-deep: #4f6d49;
+        --sage-ink: #ffffff;
+        --sage-soft: #e2ebd6;
+        --line: #ddd5bf;
+        --warm: #e9dfc8;
+        --danger: #a05a48;
+        --danger-soft: #f3e2da;
+        --shadow: 0 2px 10px rgba(76, 92, 66, 0.10);
+      }
+
+      * { box-sizing: border-box; }
+      html { font-size: 17px; }
+      html.text-bigger { font-size: 20px; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Nunito", ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        max-width: 34rem;
+        margin: 0 auto;
+        padding: 1.25rem 1.1rem 2.5rem;
+      }
+      h1 { font-size: 1.9rem; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+      h2 { font-size: 1.45rem; font-weight: 800; margin: 0 0 0.4rem; }
+      h3 { font-size: 1.15rem; font-weight: 800; margin: 0 0 0.5rem; }
+      p { margin: 0; }
+      .soft { color: var(--ink-soft); }
+      .muted { color: var(--muted); }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--sage); outline-offset: 2px; border-radius: 8px; }
+
+      /* ---------- top row ---------- */
+      .toprow {
+        display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+        margin-bottom: 1.4rem;
+      }
+      .gear {
+        flex: 0 0 auto;
+        width: 3rem; height: 3rem;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink-soft);
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: var(--shadow);
+      }
+      .gear svg { width: 1.4rem; height: 1.4rem; }
+
+      /* ---------- big home buttons ---------- */
+      .bigbtn {
+        display: flex; align-items: center; gap: 1rem;
+        width: 100%;
+        text-align: left;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.15rem 1.2rem;
+        margin-bottom: 0.9rem;
+        color: var(--ink);
+        box-shadow: var(--shadow);
+        min-height: 5.2rem;
+      }
+      .bigbtn:active { background: var(--surface-2); }
+      .bigbtn .ic {
+        flex: 0 0 auto;
+        width: 3.2rem; height: 3.2rem;
+        border-radius: 50%;
+        background: var(--sage-soft);
+        color: var(--sage-deep);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .bigbtn .ic svg { width: 1.6rem; height: 1.6rem; }
+      .bigbtn .t { font-size: 1.3rem; font-weight: 800; display: block; line-height: 1.25; }
+      .bigbtn .d { font-size: 1rem; color: var(--ink-soft); display: block; margin-top: 0.15rem; }
+      .bigbtn.quiet { min-height: 4.2rem; background: var(--bg-soft); box-shadow: none; }
+      .bigbtn.quiet .t { font-size: 1.15rem; }
+
+      /* ---------- battery ---------- */
+      .battery-box {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.1rem 1.2rem 1.2rem;
+        margin-top: 1.6rem;
+        box-shadow: var(--shadow);
+      }
+      .battery-row { display: flex; gap: 0.5rem; margin-top: 0.8rem; }
+      .batt {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 4.4rem;
+        border-radius: 16px;
+        border: 2px solid var(--line);
+        background: var(--bg);
+        color: var(--ink);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem;
+        padding: 0.5rem 0.15rem;
+        font-weight: 700; font-size: 0.95rem;
+      }
+      .batt .shell {
+        width: 2rem; height: 0.95rem;
+        border: 2px solid var(--muted);
+        border-radius: 4px;
+        position: relative;
+        overflow: hidden;
+      }
+      .batt .shell::after {
+        content: ""; position: absolute; right: -5px; top: 2px;
+        width: 3px; height: 6px; background: var(--muted); border-radius: 0 2px 2px 0;
+      }
+      .batt .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--sage); }
+      .batt.picked { border-color: var(--sage-deep); background: var(--sage-soft); }
+      .battery-note { margin-top: 0.7rem; font-size: 0.98rem; color: var(--ink-soft); min-height: 1.4em; }
+      .textlink {
+        background: none; border: none; padding: 0.6rem 0.2rem;
+        color: var(--sage-deep); font-weight: 700; text-decoration: underline;
+        text-underline-offset: 3px; min-height: 2.75rem;
+      }
+
+      /* ---------- sub-page chrome ---------- */
+      .backbtn {
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 0.55rem 1.1rem 0.55rem 0.9rem;
+        font-weight: 700;
+        min-height: 3rem;
+        margin-bottom: 1.2rem;
+        box-shadow: var(--shadow);
+      }
+      .view { display: none; }
+      .view.on { display: block; }
+
+      /* ---------- reset / breathing ---------- */
+      .breath-wrap { display: flex; flex-direction: column; align-items: center; padding: 1.2rem 0 0.4rem; }
+      .breath {
+        width: 11rem; height: 11rem; border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, var(--sage-soft), var(--sage));
+        animation: breathe 9s ease-in-out infinite;
+      }
+      @keyframes breathe {
+        0%, 100% { transform: scale(1); opacity: 0.85; }
+        50% { transform: scale(1.22); opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .breath { animation: none; }
+      }
+      .dur-row { display: flex; gap: 0.6rem; justify-content: center; margin: 1.4rem 0 0.4rem; flex-wrap: wrap; }
+      .dur {
+        min-width: 5.4rem; min-height: 3.6rem;
+        border-radius: 999px;
+        border: 2px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 1.15rem; font-weight: 800;
+        padding: 0.5rem 1rem;
+      }
+      .dur.picked { border-color: var(--sage-deep); background: var(--sage-soft); }
+      .timer {
+        font-size: 4.2rem; font-weight: 800; text-align: center;
+        font-variant-numeric: tabular-nums; line-height: 1.1; margin: 0.8rem 0 0.2rem;
+        color: var(--ink);
+      }
+      .timer-msg { text-align: center; font-size: 1.15rem; color: var(--ink-soft); min-height: 1.6em; }
+      .stack { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.4rem; }
+      .primary {
+        display: block; width: 100%;
+        background: var(--sage-deep); color: var(--sage-ink);
+        border: none; border-radius: 999px;
+        font-size: 1.25rem; font-weight: 800;
+        padding: 1rem 1.2rem; min-height: 3.8rem;
+        text-align: center; text-decoration: none;
+      }
+      .primary:active { opacity: 0.85; }
+      .secondary {
+        display: block; width: 100%;
+        background: var(--surface); color: var(--ink);
+        border: 2px solid var(--line); border-radius: 999px;
+        font-size: 1.15rem; font-weight: 700;
+        padding: 0.9rem 1.2rem; min-height: 3.6rem;
+        text-align: center; text-decoration: none;
+      }
+      .welcome { text-align: center; padding: 2rem 0 1rem; }
+      .welcome .big { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+
+      /* ---------- message / card lists ---------- */
+      .msgbtn {
+        display: block; width: 100%;
+        text-align: left;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.2rem 1.25rem;
+        margin-bottom: 0.8rem;
+        font-size: 1.25rem; font-weight: 700; color: var(--ink);
+        min-height: 4.4rem;
+        box-shadow: var(--shadow);
+      }
+      .msgbtn:active { background: var(--surface-2); }
+      .cardrow { display: flex; gap: 0.6rem; align-items: stretch; margin-bottom: 0.8rem; }
+      .cardrow .msgbtn { margin-bottom: 0; flex: 1 1 auto; }
+      .delbtn {
+        flex: 0 0 auto;
+        width: 3.4rem; min-height: 3.4rem;
+        border-radius: 18px;
+        border: 1px solid var(--line);
+        background: var(--danger-soft);
+        color: var(--danger);
+        font-size: 1.3rem; font-weight: 800;
+        align-self: center;
+      }
+
+      /* ---------- forms ---------- */
+      textarea, input[type="text"] {
+        width: 100%;
+        font: inherit;
+        color: var(--ink);
+        background: var(--surface);
+        border: 2px solid var(--line);
+        border-radius: 18px;
+        padding: 1rem 1.1rem;
+      }
+      textarea { min-height: 8.5rem; resize: vertical; font-size: 1.15rem; }
+      textarea:focus, input[type="text"]:focus { outline: none; border-color: var(--sage); }
+      .hint { font-size: 0.98rem; color: var(--muted); margin-top: 0.5rem; }
+      .addrow { display: flex; gap: 0.6rem; margin-top: 0.8rem; }
+      .addrow input { flex: 1 1 auto; }
+      .addbtn {
+        flex: 0 0 auto;
+        background: var(--sage-deep); color: var(--sage-ink);
+        border: none; border-radius: 999px;
+        font-weight: 800; font-size: 1.05rem;
+        padding: 0.7rem 1.4rem; min-height: 3.4rem;
+      }
+
+      /* ---------- lists ---------- */
+      .entry {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 0.95rem 1.1rem;
+        margin-bottom: 0.7rem;
+      }
+      .entry .when { font-size: 0.92rem; color: var(--muted); font-weight: 700; margin-bottom: 0.25rem; }
+      .entry .what { font-size: 1.12rem; white-space: pre-wrap; overflow-wrap: break-word; }
+      .entry-row { display: flex; gap: 0.6rem; align-items: flex-start; }
+      .entry-row .entry { flex: 1 1 auto; margin-bottom: 0; }
+      .entry-wrap { margin-bottom: 0.7rem; }
+      .plain-item {
+        display: flex; align-items: center; gap: 0.6rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 0.9rem 0.6rem 0.9rem 1.1rem;
+        margin-bottom: 0.6rem;
+        font-size: 1.12rem;
+      }
+      .plain-item .txt { flex: 1 1 auto; }
+      .plain-item .delbtn { width: 3rem; min-height: 3rem; border-radius: 14px; }
+      .empty-note { color: var(--muted); font-size: 1.05rem; padding: 0.6rem 0.1rem; }
+      section.block { margin-bottom: 2rem; }
+
+      /* ---------- settings ---------- */
+      .seg { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }
+      .seg button {
+        flex: 1 1 6rem;
+        min-height: 3.4rem;
+        border-radius: 16px;
+        border: 2px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        font-weight: 700; font-size: 1.05rem;
+        padding: 0.6rem 0.5rem;
+      }
+      .seg button.picked { border-color: var(--sage-deep); background: var(--sage-soft); }
+      .danger-btn {
+        display: block; width: 100%;
+        background: var(--danger-soft); color: var(--danger);
+        border: 2px solid var(--danger); border-radius: 999px;
+        font-size: 1.1rem; font-weight: 800;
+        padding: 0.9rem 1.2rem; min-height: 3.6rem;
+      }
+      .set-note { font-size: 0.98rem; color: var(--ink-soft); margin-top: 0.5rem; min-height: 1.4em; }
+
+      /* ---------- full-screen show ---------- */
+      .show-overlay {
+        position: fixed; inset: 0; z-index: 40;
+        background: var(--sage-deep);
+        color: var(--sage-ink);
+        display: none;
+        flex-direction: column; align-items: center; justify-content: center;
+        padding: 2rem 1.5rem calc(2rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        text-align: center;
+      }
+      .show-overlay.on { display: flex; }
+      .show-overlay .big-text {
+        font-size: clamp(2.1rem, 9vw, 3.6rem);
+        font-weight: 800; line-height: 1.25;
+        overflow-wrap: break-word;
+        max-width: 100%;
+      }
+      .show-overlay .close-hint { margin-top: 2.2rem; font-size: 1.05rem; opacity: 0.85; font-weight: 700; }
+      .show-overlay button {
+        margin-top: 1rem;
+        background: transparent; color: inherit;
+        border: 2px solid currentColor; border-radius: 999px;
+        padding: 0.7rem 1.8rem; min-height: 3.4rem;
+        font-size: 1.1rem; font-weight: 800;
+      }
+
+      /* ---------- confirm ---------- */
+      .confirm-overlay {
+        position: fixed; inset: 0; z-index: 50;
+        background: rgba(30, 38, 28, 0.55);
+        display: none; align-items: flex-end; justify-content: center;
+        padding: 1rem 1rem calc(1rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .confirm-overlay.on { display: flex; }
+      .confirm-box {
+        background: var(--surface); color: var(--ink);
+        border-radius: 24px; padding: 1.4rem;
+        width: 100%; max-width: 30rem;
+      }
+      .confirm-box p { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.1rem; }
+      .confirm-box .row { display: flex; flex-direction: column; gap: 0.6rem; }
+
+      footer {
+        text-align: center; color: var(--muted); font-size: 0.95rem;
+        padding: 1.5rem 1rem 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- ================= HOME ================= -->
+      <section class="view on" id="view-home">
+        <div class="toprow">
+          <div>
+            <h1 id="greeting">Hello</h1>
+            <p class="soft" style="margin-top:0.3rem; font-size:1.08rem;">Pick whatever you need. Nothing else is asked.</p>
+          </div>
+          <button class="gear" id="gearBtn" aria-label="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          </button>
+        </div>
+
+        <button class="bigbtn" data-go="view-reset">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20C5 10 12 4 20 4c0 8-4 15-13 16"/><path d="M5 20c2.5-5.5 6-9 10.5-11"/></svg></span>
+          <span><span class="t">Patio reset</span><span class="d">Breathe, a timer, and TikTok</span></span>
+        </button>
+
+        <button class="bigbtn" data-go="view-loud">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg></span>
+          <span><span class="t">Too loud</span><span class="d">Big words to show when it's too much</span></span>
+        </button>
+
+        <button class="bigbtn" data-go="view-thoughts">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+          <span><span class="t">Get a thought out</span><span class="d">Somewhere for thoughts to land</span></span>
+        </button>
+
+        <button class="bigbtn" data-go="view-cards">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="3"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg></span>
+          <span><span class="t">Words for when it's hard</span><span class="d">Tap a card, show the words</span></span>
+        </button>
+
+        <div class="battery-box">
+          <h3>My battery right now</h3>
+          <div class="battery-row" id="batteryRow"></div>
+          <p class="battery-note" id="batteryNote"></p>
+          <button class="textlink" data-go="view-battery">See past check-ins</button>
+        </div>
+
+        <div style="margin-top:1.4rem;">
+          <button class="bigbtn quiet" data-go="view-helps">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            <span><span class="t">What helps me</span><span class="d">Your lists, in your words</span></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= PATIO RESET ================= -->
+      <section class="view" id="view-reset">
+        <button class="backbtn" data-go="view-home">‹ Back</button>
+        <h2>Patio reset</h2>
+        <p class="soft">Head out to the patio. Breathe with the circle, or just sit — it's only here if you want it.</p>
+
+        <div id="resetMain">
+          <div class="breath-wrap"><div class="breath" aria-hidden="true"></div></div>
+          <div class="dur-row" id="durRow">
+            <button class="dur" data-mins="5">5 min</button>
+            <button class="dur" data-mins="10">10 min</button>
+            <button class="dur" data-mins="15">15 min</button>
+          </div>
+          <p class="timer" id="timerText" style="display:none;">0:00</p>
+          <p class="timer-msg" id="timerMsg">Tap a time when you're ready. Or don't — no timer is fine too.</p>
+          <div class="stack">
+            <a class="primary" href="https://www.tiktok.com" target="_blank" rel="noopener">Open TikTok</a>
+            <button class="secondary" id="backBtn">I'm back</button>
+          </div>
+        </div>
+
+        <div id="resetDone" class="welcome" style="display:none;">
+          <p class="big">Welcome back.</p>
+          <p class="soft">That's all. Nothing to catch up on here.</p>
+          <div class="stack">
+            <button class="primary" data-go="view-home">Back home</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TOO LOUD ================= -->
+      <section class="view" id="view-loud">
+        <button class="backbtn" data-go="view-home">‹ Back</button>
+        <h2>Too loud</h2>
+        <p class="soft" style="margin-bottom:1.1rem;">Tap one to show it big. Hold your phone up — the words do the asking.</p>
+        <div id="loudList"></div>
+      </section>
+
+      <!-- ================= THOUGHTS ================= -->
+      <section class="view" id="view-thoughts">
+        <button class="backbtn" data-go="view-home">‹ Back</button>
+        <h2>Get a thought out</h2>
+        <p class="soft">Whatever is in your head can land here instead. Type it, or tap your keyboard's microphone and say it.</p>
+        <div style="margin-top:1rem;">
+          <textarea id="thoughtBox" placeholder="Type or dictate a thought…" aria-label="A thought to get out"></textarea>
+          <p class="hint">This stays on this phone only. Nobody else sees it.</p>
+          <div class="stack" style="margin-top:0.9rem;">
+            <button class="primary" id="thoughtSave">Save it</button>
+          </div>
+        </div>
+        <div style="margin-top:1.8rem;">
+          <h3>Saved thoughts</h3>
+          <div id="thoughtList"></div>
+          <div class="stack" id="letGoWrap" style="display:none;">
+            <button class="secondary" id="letGoBtn">Let them all go</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CARDS ================= -->
+      <section class="view" id="view-cards">
+        <button class="backbtn" data-go="view-home">‹ Back</button>
+        <h2>Words for when it's hard</h2>
+        <p class="soft" style="margin-bottom:1.1rem;">When talking or tone won't cooperate, tap a card and show it instead.</p>
+        <div id="cardList"></div>
+        <div style="margin-top:1.6rem;">
+          <h3>Add your own card</h3>
+          <input type="text" id="newCardText" placeholder="Words that help you" aria-label="Text for a new card" />
+          <div class="addrow">
+            <button class="addbtn" id="addCardBtn" style="width:100%;">Add card</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BATTERY HISTORY ================= -->
+      <section class="view" id="view-battery">
+        <button class="backbtn" data-go="view-home">‹ Back</button>
+        <h2>Past check-ins</h2>
+        <p class="soft" style="margin-bottom:1.1rem;">Just a list. Nothing to read into it.</p>
+        <div id="batteryList"></div>
+      </section>
+
+      <!-- ================= WHAT HELPS ================= -->
+      <section class="view" id="view-helps">
+        <button class="backbtn" data-go="view-home">‹ Back</button>
+        <h2>What helps me</h2>
+        <p class="soft" style="margin-bottom:1.2rem;">Your lists. Change them whenever you like — they save on this phone.</p>
+
+        <section class="block">
+          <h3>What helps</h3>
+          <div id="helpsList"></div>
+          <div class="addrow">
+            <input type="text" id="helpsInput" placeholder="Something that helps" aria-label="Add something that helps" />
+            <button class="addbtn" id="helpsAdd">Add</button>
+          </div>
+        </section>
+
+        <section class="block">
+          <h3>What doesn't help</h3>
+          <div id="doesntList"></div>
+          <div class="addrow">
+            <input type="text" id="doesntInput" placeholder="Something that doesn't help" aria-label="Add something that doesn't help" />
+            <button class="addbtn" id="doesntAdd">Add</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- ================= SETTINGS ================= -->
+      <section class="view" id="view-settings">
+        <button class="backbtn" data-go="view-home">‹ Back</button>
+        <h2>Settings</h2>
+
+        <section class="block" style="margin-top:1.2rem;">
+          <h3>Appearance</h3>
+          <div class="seg" id="appearanceSeg">
+            <button data-val="system">System</button>
+            <button data-val="light">Light</button>
+            <button data-val="dark">Dark</button>
+          </div>
+        </section>
+
+        <section class="block">
+          <h3>Text size</h3>
+          <div class="seg" id="textSizeSeg">
+            <button data-val="normal">Normal</button>
+            <button data-val="bigger">Bigger</button>
+          </div>
+        </section>
+
+        <section class="block">
+          <h3>Backup</h3>
+          <p class="soft">Everything you've put in Patio, in one file — for a new phone or just in case.</p>
+          <div class="stack">
+            <button class="secondary" id="exportBtn">Export backup</button>
+            <button class="secondary" id="importBtn">Import backup</button>
+            <input type="file" id="importFile" accept="application/json,.json" style="display:none;" />
+          </div>
+          <p class="set-note" id="backupNote"></p>
+        </section>
+
+        <section class="block">
+          <h3>Start over</h3>
+          <p class="soft" style="margin-bottom:0.8rem;">Removes everything you've saved in Patio on this phone.</p>
+          <button class="danger-btn" id="eraseBtn">Erase everything</button>
+        </section>
+      </section>
+
+      <footer>© 2026 @Aeiries — Patio</footer>
+    </main>
+
+    <!-- full-screen show -->
+    <div class="show-overlay" id="showOverlay" role="dialog" aria-modal="true">
+      <p class="big-text" id="showText"></p>
+      <p class="close-hint">Tap anywhere when you're done</p>
+      <button id="showClose">Back</button>
+    </div>
+
+    <!-- confirm -->
+    <div class="confirm-overlay" id="confirmOverlay">
+      <div class="confirm-box">
+        <p id="confirmText"></p>
+        <div class="row">
+          <button class="primary" id="confirmYes">Yes</button>
+          <button class="secondary" id="confirmNo">Not now</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var KEY = "patio-data-v1";
+        var BUILTIN_CARDS = [
+          "I need a pause",
+          "I'm not mad at you. I'm overloaded.",
+          "My tone is broken right now. My feelings aren't.",
+          "I need quiet",
+          "I need space, but please don't leave",
+          "I love you. I just can't talk about this yet.",
+          "Please don't ask me questions right now",
+          "Can you sit with me and not talk?",
+          "I need help, but I can't explain it"
+        ];
+        var LOUD_MESSAGES = [
+          "TOO LOUD — please help me get some quiet",
+          "Please take the dogs out",
+          "Please come sit with me outside",
+          "Please lower your voices",
+          "I need quiet right now"
+        ];
+        var LEVELS = [
+          { name: "Empty", fill: 4 },
+          { name: "Low", fill: 28 },
+          { name: "Half", fill: 52 },
+          { name: "Okay", fill: 76 },
+          { name: "Full", fill: 100 }
+        ];
+
+        function defaults() {
+          return {
+            thoughts: [],
+            customCards: [],
+            battery: [],
+            helps: ["Sit on the back patio", "Watch TikTok", "Quiet room"],
+            doesnt: ["Being asked lots of questions", "Loud sudden noise"],
+            settings: { appearance: "system", textSize: "normal" }
+          };
+        }
+
+        var data = defaults();
+        try {
+          var raw = localStorage.getItem(KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            var d = defaults();
+            if (parsed && typeof parsed === "object") {
+              if (Array.isArray(parsed.thoughts)) d.thoughts = parsed.thoughts;
+              if (Array.isArray(parsed.customCards)) d.customCards = parsed.customCards;
+              if (Array.isArray(parsed.battery)) d.battery = parsed.battery;
+              if (Array.isArray(parsed.helps)) d.helps = parsed.helps;
+              if (Array.isArray(parsed.doesnt)) d.doesnt = parsed.doesnt;
+              if (parsed.settings && typeof parsed.settings === "object") {
+                if (typeof parsed.settings.appearance === "string") d.settings.appearance = parsed.settings.appearance;
+                if (typeof parsed.settings.textSize === "string") d.settings.textSize = parsed.settings.textSize;
+              }
+            }
+            data = d;
+          }
+        } catch (e) { data = defaults(); }
+
+        function save() {
+          try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+        }
+
+        function esc(s) {
+          return String(s == null ? "" : s)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+
+        /* ---------- time formatting (12-hour) ---------- */
+        function fmtTime(ts) {
+          var d = new Date(ts), h = d.getHours(), m = d.getMinutes();
+          var ap = h >= 12 ? "PM" : "AM";
+          h = h % 12; if (h === 0) h = 12;
+          return h + ":" + (m < 10 ? "0" : "") + m + " " + ap;
+        }
+        function sameDay(a, b) {
+          return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+        }
+        function fmtDay(ts) {
+          var d = new Date(ts), now = new Date();
+          if (sameDay(d, now)) return "Today";
+          var y = new Date(now); y.setDate(now.getDate() - 1);
+          if (sameDay(d, y)) return "Yesterday";
+          var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+          return months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+        }
+
+        /* ---------- navigation ---------- */
+        var currentView = "view-home";
+        function showView(id) {
+          if (id !== "view-reset") stopTimer();
+          var views = document.querySelectorAll(".view");
+          for (var i = 0; i < views.length; i++) views[i].classList.remove("on");
+          document.getElementById(id).classList.add("on");
+          currentView = id;
+          window.scrollTo(0, 0);
+          if (id === "view-reset") resetResetScreen();
+        }
+        document.addEventListener("click", function (e) {
+          var t = e.target.closest ? e.target.closest("[data-go]") : null;
+          if (t) showView(t.getAttribute("data-go"));
+        });
+        document.getElementById("gearBtn").addEventListener("click", function () { showView("view-settings"); });
+
+        /* ---------- greeting ---------- */
+        (function () {
+          var h = new Date().getHours(), g = "Hello";
+          if (h >= 5 && h < 12) g = "Good morning";
+          else if (h >= 12 && h < 17) g = "Good afternoon";
+          else if (h >= 17 && h < 22) g = "Good evening";
+          else g = "It's late — be gentle with yourself";
+          document.getElementById("greeting").textContent = g;
+        })();
+
+        /* ---------- full-screen show ---------- */
+        var overlay = document.getElementById("showOverlay");
+        function showBig(text) {
+          document.getElementById("showText").textContent = text;
+          overlay.classList.add("on");
+        }
+        overlay.addEventListener("click", function () { overlay.classList.remove("on"); });
+
+        /* ---------- confirm ---------- */
+        var confirmOverlay = document.getElementById("confirmOverlay");
+        var confirmCb = null;
+        function askConfirm(message, cb) {
+          document.getElementById("confirmText").textContent = message;
+          confirmCb = cb;
+          confirmOverlay.classList.add("on");
+        }
+        document.getElementById("confirmYes").addEventListener("click", function () {
+          confirmOverlay.classList.remove("on");
+          if (confirmCb) { var cb = confirmCb; confirmCb = null; cb(); }
+        });
+        document.getElementById("confirmNo").addEventListener("click", function () {
+          confirmOverlay.classList.remove("on");
+          confirmCb = null;
+        });
+
+        /* ---------- too loud ---------- */
+        (function () {
+          var wrap = document.getElementById("loudList");
+          LOUD_MESSAGES.forEach(function (msg) {
+            var b = document.createElement("button");
+            b.className = "msgbtn";
+            b.textContent = msg;
+            b.addEventListener("click", function () { showBig(msg); });
+            wrap.appendChild(b);
+          });
+        })();
+
+        /* ---------- patio reset timer ---------- */
+        var timerInt = null, remaining = 0;
+        var timerText = document.getElementById("timerText");
+        var timerMsg = document.getElementById("timerMsg");
+        function fmtClock(s) {
+          var m = Math.floor(s / 60), r = s % 60;
+          return m + ":" + (r < 10 ? "0" : "") + r;
+        }
+        function stopTimer() {
+          if (timerInt) { clearInterval(timerInt); timerInt = null; }
+        }
+        function resetResetScreen() {
+          stopTimer();
+          remaining = 0;
+          document.getElementById("resetMain").style.display = "";
+          document.getElementById("resetDone").style.display = "none";
+          timerText.style.display = "none";
+          timerMsg.textContent = "Tap a time when you're ready. Or don't — no timer is fine too.";
+          var durs = document.querySelectorAll("#durRow .dur");
+          for (var i = 0; i < durs.length; i++) durs[i].classList.remove("picked");
+        }
+        document.getElementById("durRow").addEventListener("click", function (e) {
+          var b = e.target.closest ? e.target.closest(".dur") : null;
+          if (!b) return;
+          var durs = document.querySelectorAll("#durRow .dur");
+          for (var i = 0; i < durs.length; i++) durs[i].classList.remove("picked");
+          b.classList.add("picked");
+          stopTimer();
+          remaining = parseInt(b.getAttribute("data-mins"), 10) * 60;
+          timerText.style.display = "";
+          timerText.textContent = fmtClock(remaining);
+          timerMsg.textContent = "Timer is running. Head on out.";
+          timerInt = setInterval(function () {
+            remaining--;
+            if (remaining <= 0) {
+              stopTimer();
+              timerText.textContent = "0:00";
+              timerMsg.textContent = "That's the time. Stay out here as long as you like.";
+              return;
+            }
+            timerText.textContent = fmtClock(remaining);
+          }, 1000);
+        });
+        document.getElementById("backBtn").addEventListener("click", function () {
+          stopTimer();
+          document.getElementById("resetMain").style.display = "none";
+          document.getElementById("resetDone").style.display = "";
+          window.scrollTo(0, 0);
+        });
+
+        /* ---------- thoughts ---------- */
+        var thoughtBox = document.getElementById("thoughtBox");
+        var thoughtList = document.getElementById("thoughtList");
+        function renderThoughts() {
+          thoughtList.innerHTML = "";
+          if (!data.thoughts.length) {
+            thoughtList.innerHTML = '<p class="empty-note">Nothing here yet. Thoughts you save will show up here.</p>';
+          }
+          data.thoughts.forEach(function (t) {
+            var wrap = document.createElement("div");
+            wrap.className = "entry-row entry-wrap";
+            var entry = document.createElement("div");
+            entry.className = "entry";
+            entry.innerHTML = '<p class="when">' + esc(fmtDay(t.ts)) + " · " + esc(fmtTime(t.ts)) + '</p><p class="what">' + esc(t.text) + "</p>";
+            var del = document.createElement("button");
+            del.className = "delbtn";
+            del.textContent = "×";
+            del.setAttribute("aria-label", "Delete this thought");
+            del.addEventListener("click", function () {
+              data.thoughts = data.thoughts.filter(function (x) { return x.id !== t.id; });
+              save(); renderThoughts();
+            });
+            wrap.appendChild(entry);
+            wrap.appendChild(del);
+            thoughtList.appendChild(wrap);
+          });
+          document.getElementById("letGoWrap").style.display = data.thoughts.length ? "" : "none";
+        }
+        document.getElementById("thoughtSave").addEventListener("click", function () {
+          var text = thoughtBox.value.replace(/^\s+|\s+$/g, "");
+          if (!text) { thoughtBox.focus(); return; }
+          data.thoughts.unshift({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 7), text: text, ts: Date.now() });
+          save();
+          thoughtBox.value = "";
+          renderThoughts();
+        });
+        document.getElementById("letGoBtn").addEventListener("click", function () {
+          askConfirm("Let all your saved thoughts go? This clears the whole list.", function () {
+            data.thoughts = [];
+            save(); renderThoughts();
+          });
+        });
+
+        /* ---------- cards ---------- */
+        var cardList = document.getElementById("cardList");
+        function renderCards() {
+          cardList.innerHTML = "";
+          BUILTIN_CARDS.forEach(function (text) {
+            var b = document.createElement("button");
+            b.className = "msgbtn";
+            b.textContent = text;
+            b.addEventListener("click", function () { showBig(text); });
+            cardList.appendChild(b);
+          });
+          data.customCards.forEach(function (c) {
+            var row = document.createElement("div");
+            row.className = "cardrow";
+            var b = document.createElement("button");
+            b.className = "msgbtn";
+            b.textContent = c.text;
+            b.addEventListener("click", function () { showBig(c.text); });
+            var del = document.createElement("button");
+            del.className = "delbtn";
+            del.textContent = "×";
+            del.setAttribute("aria-label", "Delete this card");
+            del.addEventListener("click", function () {
+              data.customCards = data.customCards.filter(function (x) { return x.id !== c.id; });
+              save(); renderCards();
+            });
+            row.appendChild(b);
+            row.appendChild(del);
+            cardList.appendChild(row);
+          });
+        }
+        document.getElementById("addCardBtn").addEventListener("click", function () {
+          var input = document.getElementById("newCardText");
+          var text = input.value.replace(/^\s+|\s+$/g, "");
+          if (!text) { input.focus(); return; }
+          data.customCards.push({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 7), text: text });
+          save();
+          input.value = "";
+          renderCards();
+        });
+
+        /* ---------- battery ---------- */
+        var batteryRow = document.getElementById("batteryRow");
+        var batteryNote = document.getElementById("batteryNote");
+        function renderBattery() {
+          batteryRow.innerHTML = "";
+          var last = data.battery.length ? data.battery[0] : null;
+          LEVELS.forEach(function (lv) {
+            var b = document.createElement("button");
+            b.className = "batt" + (last && last.level === lv.name ? " picked" : "");
+            b.innerHTML = '<span class="shell"><span class="fill" style="width:' + lv.fill + '%"></span></span><span>' + lv.name + "</span>";
+            b.setAttribute("aria-label", "My battery is " + lv.name);
+            b.addEventListener("click", function () {
+              var ts = Date.now();
+              data.battery.unshift({ level: lv.name, ts: ts });
+              save();
+              renderBattery();
+              renderBatteryHistory();
+              batteryNote.textContent = "Saved — " + fmtDay(ts) + ", " + fmtTime(ts) + ".";
+            });
+            batteryRow.appendChild(b);
+          });
+          if (last) {
+            batteryNote.textContent = "Last check-in: " + fmtDay(last.ts) + ", " + fmtTime(last.ts) + " — " + last.level + ".";
+          } else {
+            batteryNote.textContent = "";
+          }
+        }
+        function renderBatteryHistory() {
+          var wrap = document.getElementById("batteryList");
+          wrap.innerHTML = "";
+          if (!data.battery.length) {
+            wrap.innerHTML = '<p class="empty-note">No check-ins yet.</p>';
+            return;
+          }
+          data.battery.slice(0, 60).forEach(function (e) {
+            var div = document.createElement("div");
+            div.className = "entry";
+            div.innerHTML = '<p class="what">' + esc(fmtDay(e.ts)) + " " + esc(fmtTime(e.ts)) + " — " + esc(e.level) + "</p>";
+            wrap.appendChild(div);
+          });
+        }
+
+        /* ---------- what helps ---------- */
+        function renderPlainList(wrapId, items, key) {
+          var wrap = document.getElementById(wrapId);
+          wrap.innerHTML = "";
+          if (!items.length) {
+            wrap.innerHTML = '<p class="empty-note">Nothing here yet — add whatever fits.</p>';
+          }
+          items.forEach(function (item, idx) {
+            var row = document.createElement("div");
+            row.className = "plain-item";
+            var span = document.createElement("span");
+            span.className = "txt";
+            span.textContent = item;
+            var del = document.createElement("button");
+            del.className = "delbtn";
+            del.textContent = "×";
+            del.setAttribute("aria-label", "Remove: " + item);
+            del.addEventListener("click", function () {
+              data[key].splice(idx, 1);
+              save(); renderHelps();
+            });
+            row.appendChild(span);
+            row.appendChild(del);
+            wrap.appendChild(row);
+          });
+        }
+        function renderHelps() {
+          renderPlainList("helpsList", data.helps, "helps");
+          renderPlainList("doesntList", data.doesnt, "doesnt");
+        }
+        function wireAdd(inputId, btnId, key) {
+          var input = document.getElementById(inputId);
+          function add() {
+            var text = input.value.replace(/^\s+|\s+$/g, "");
+            if (!text) { input.focus(); return; }
+            data[key].push(text);
+            save();
+            input.value = "";
+            renderHelps();
+          }
+          document.getElementById(btnId).addEventListener("click", add);
+          input.addEventListener("keydown", function (e) { if (e.key === "Enter") add(); });
+        }
+        wireAdd("helpsInput", "helpsAdd", "helps");
+        wireAdd("doesntInput", "doesntAdd", "doesnt");
+
+        /* ---------- settings ---------- */
+        function applySettings() {
+          var s = data.settings;
+          var root = document.documentElement;
+          if (s.appearance === "dark") root.setAttribute("data-theme", "dark");
+          else if (s.appearance === "light") root.setAttribute("data-theme", "light");
+          else root.removeAttribute("data-theme");
+          if (s.textSize === "bigger") root.classList.add("text-bigger");
+          else root.classList.remove("text-bigger");
+          markSeg("appearanceSeg", s.appearance);
+          markSeg("textSizeSeg", s.textSize);
+        }
+        function markSeg(id, val) {
+          var btns = document.querySelectorAll("#" + id + " button");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].classList.toggle("picked", btns[i].getAttribute("data-val") === val);
+          }
+        }
+        function wireSeg(id, key) {
+          document.getElementById(id).addEventListener("click", function (e) {
+            var b = e.target.closest ? e.target.closest("button[data-val]") : null;
+            if (!b) return;
+            data.settings[key] = b.getAttribute("data-val");
+            save();
+            applySettings();
+          });
+        }
+        wireSeg("appearanceSeg", "appearance");
+        wireSeg("textSizeSeg", "textSize");
+
+        var backupNote = document.getElementById("backupNote");
+        document.getElementById("exportBtn").addEventListener("click", function () {
+          var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "patio-backup.json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          backupNote.textContent = "Backup saved to your downloads.";
+        });
+
+        var importFile = document.getElementById("importFile");
+        document.getElementById("importBtn").addEventListener("click", function () { importFile.click(); });
+        importFile.addEventListener("change", function () {
+          var file = importFile.files && importFile.files[0];
+          importFile.value = "";
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            var parsed;
+            try { parsed = JSON.parse(String(reader.result)); }
+            catch (e) { backupNote.textContent = "That file couldn't be read as a Patio backup."; return; }
+            if (!parsed || typeof parsed !== "object") { backupNote.textContent = "That file couldn't be read as a Patio backup."; return; }
+            askConfirm("Import this backup? It replaces everything currently in Patio on this phone.", function () {
+              var d = defaults();
+              if (Array.isArray(parsed.thoughts)) d.thoughts = parsed.thoughts;
+              if (Array.isArray(parsed.customCards)) d.customCards = parsed.customCards;
+              if (Array.isArray(parsed.battery)) d.battery = parsed.battery;
+              if (Array.isArray(parsed.helps)) d.helps = parsed.helps;
+              if (Array.isArray(parsed.doesnt)) d.doesnt = parsed.doesnt;
+              if (parsed.settings && typeof parsed.settings === "object") {
+                if (typeof parsed.settings.appearance === "string") d.settings.appearance = parsed.settings.appearance;
+                if (typeof parsed.settings.textSize === "string") d.settings.textSize = parsed.settings.textSize;
+              }
+              data = d;
+              save();
+              applySettings();
+              renderAll();
+              backupNote.textContent = "Backup imported.";
+            });
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById("eraseBtn").addEventListener("click", function () {
+          askConfirm("Erase everything in Patio on this phone? Thoughts, cards, check-ins and lists will all be gone.", function () {
+            try { localStorage.removeItem(KEY); } catch (e) {}
+            data = defaults();
+            save();
+            applySettings();
+            renderAll();
+            backupNote.textContent = "Erased. Patio is back to how it started.";
+            showView("view-home");
+          });
+        });
+
+        /* ---------- render all ---------- */
+        function renderAll() {
+          renderThoughts();
+          renderCards();
+          renderBattery();
+          renderBatteryHistory();
+          renderHelps();
+        }
+        applySettings();
+        renderAll();
+      })();
+    </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").then(function (r) { r.update(); }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
