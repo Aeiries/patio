@@ -1,6 +1,6 @@
 {
   "background_color": "#eef6fd",
-  "description": "A calm, low-demand coping app: patio reset, too-loud cards, a private thought catcher, words for when it's hard, and a battery check-in.",
+  "description": "A calm, low-demand coping app: a sensory reset, too-loud cards, a private thought catcher, words for when it's hard, and a battery check-in.",
   "display": "standalone",
   "icons": [
     {
@@ -22,9 +22,9 @@
       "type": "image/png"
     }
   ],
-  "name": "Patio",
+  "name": "Sensory Shift",
   "scope": ".",
-  "short_name": "Patio",
+  "short_name": "Sensory Shift",
   "start_url": ".",
   "theme_color": "#1e88e5"
 }

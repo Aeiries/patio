@@ -1,4 +1,4 @@
-const CACHE = "patio-v6";
+const CACHE = "sensory-shift-v1";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1e88e5">
 <link rel="icon" type="image/png" href="icon-butterfly-192.png">
 <link rel="apple-touch-icon" href="icon-butterfly-192.png">
-    <title>Patio</title>
+    <title>Sensory Shift</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
@@ -534,7 +534,7 @@
 
         <button class="bigbtn" data-go="view-reset">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20C5 10 12 4 20 4c0 8-4 15-13 16"/><path d="M5 20c2.5-5.5 6-9 10.5-11"/></svg></span>
-          <span><span class="t">Patio reset</span><span class="d">Breathe, a timer, and TikTok</span></span>
+          <span><span class="t">Sensory reset</span><span class="d">Breathe, a timer, and TikTok</span></span>
         </button>
 
         <button class="bigbtn" data-go="view-loud">
@@ -572,10 +572,10 @@
         </div>
       </section>
 
-      <!-- ================= PATIO RESET ================= -->
+      <!-- ================= SENSORY RESET ================= -->
       <section class="view" id="view-reset">
         <button class="backbtn" data-go="view-home">‹ Back</button>
-        <h2>Patio reset</h2>
+        <h2>Sensory reset</h2>
         <p class="soft">Head out to the patio. Breathe with the circle, or just sit — it's only here if you want it.</p>
 
         <div id="resetMain">
@@ -740,7 +740,7 @@
 
         <section class="block">
           <h3>Backup</h3>
-          <p class="soft">Everything you've put in Patio, in one file — for a new phone or just in case.</p>
+          <p class="soft">Everything you've put in Sensory Shift, in one file — for a new phone or just in case.</p>
           <div class="stack">
             <button class="secondary" id="exportBtn">Export backup</button>
             <button class="secondary" id="importBtn">Import backup</button>
@@ -751,12 +751,12 @@
 
         <section class="block">
           <h3>Start over</h3>
-          <p class="soft" style="margin-bottom:0.8rem;">Removes everything you've saved in Patio on this phone.</p>
+          <p class="soft" style="margin-bottom:0.8rem;">Removes everything you've saved in Sensory Shift on this phone.</p>
           <button class="danger-btn" id="eraseBtn">Erase everything</button>
         </section>
       </section>
 
-      <footer>© 2026 @Aeiries — Patio</footer>
+      <footer>© 2026 @Aeiries — Sensory Shift</footer>
     </main>
 
     <!-- full-screen show -->
@@ -1192,7 +1192,7 @@
           var url = URL.createObjectURL(blob);
           var a = document.createElement("a");
           a.href = url;
-          a.download = "patio-backup.json";
+          a.download = "sensory-shift-backup.json";
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -1210,9 +1210,9 @@
           reader.onload = function () {
             var parsed;
             try { parsed = JSON.parse(String(reader.result)); }
-            catch (e) { backupNote.textContent = "That file couldn't be read as a Patio backup."; return; }
-            if (!parsed || typeof parsed !== "object") { backupNote.textContent = "That file couldn't be read as a Patio backup."; return; }
-            askConfirm("Import this backup? It replaces everything currently in Patio on this phone.", function () {
+            catch (e) { backupNote.textContent = "That file couldn't be read as a Sensory Shift backup."; return; }
+            if (!parsed || typeof parsed !== "object") { backupNote.textContent = "That file couldn't be read as a Sensory Shift backup."; return; }
+            askConfirm("Import this backup? It replaces everything currently in Sensory Shift on this phone.", function () {
               var d = defaults();
               if (Array.isArray(parsed.thoughts)) d.thoughts = parsed.thoughts;
               if (Array.isArray(parsed.customCards)) d.customCards = parsed.customCards;
@@ -1234,13 +1234,13 @@
         });
 
         document.getElementById("eraseBtn").addEventListener("click", function () {
-          askConfirm("Erase everything in Patio on this phone? Thoughts, cards, check-ins and lists will all be gone.", function () {
+          askConfirm("Erase everything in Sensory Shift on this phone? Thoughts, cards, check-ins and lists will all be gone.", function () {
             try { localStorage.removeItem(KEY); } catch (e) {}
             data = defaults();
             save();
             applySettings();
             renderAll();
-            backupNote.textContent = "Erased. Patio is back to how it started.";
+            backupNote.textContent = "Erased. Sensory Shift is back to how it started.";
             showView("view-home");
           });
         });
