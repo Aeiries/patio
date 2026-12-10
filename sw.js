@@ -1,5 +1,5 @@
-const CACHE = "sensory-shift-v1";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+const CACHE = "sensory-shift-v2";
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-butterfly-192.png", "./icon-butterfly-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
