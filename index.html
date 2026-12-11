@@ -512,10 +512,45 @@
         text-align: center; color: var(--muted); font-size: 0.95rem;
         padding: 1.5rem 1rem 0.5rem;
       }
+
+      /* Package update notice (only shows when PACKAGE_UPDATE is set below) */
+      .pkg-update {
+        background: var(--warm);
+        border: 2px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 1rem 1.1rem;
+        margin-bottom: 1.1rem;
+      }
+      .pkg-update[hidden] { display: none; }
+      .pkg-update-text { font-size: 1.12rem; font-weight: 700; color: var(--ink); }
+      .pkg-update-actions { display: flex; gap: 0.6rem; margin-top: 0.7rem; flex-wrap: wrap; }
+      .pkg-update-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 3rem; padding: 0.6rem 1.6rem;
+        background: var(--sage); color: var(--sage-ink);
+        font-size: 1.15rem; font-weight: 800; text-decoration: none;
+        border-radius: 999px;
+      }
+      .pkg-update-later {
+        min-height: 3rem; padding: 0.6rem 1.2rem;
+        background: var(--surface); color: var(--ink-soft);
+        font-size: 1.05rem; font-weight: 700;
+        border: 2px solid var(--line); border-radius: 999px; cursor: pointer;
+      }
     </style>
   </head>
   <body>
     <main>
+      <!-- Package update notice: stays hidden unless PACKAGE_UPDATE is set in the script at the bottom -->
+      <div class="pkg-update" id="pkgUpdateBanner" hidden>
+        <p class="pkg-update-text" id="pkgUpdateText">A new version of Sensory Shift is available.</p>
+        <div class="pkg-update-actions">
+          <a class="pkg-update-btn" id="pkgUpdateBtn" href="https://aeiries.github.io/patio/Sensory-Shift.apk" download>Update</a>
+          <button class="pkg-update-later" id="pkgUpdateLater" type="button">Later</button>
+        </div>
+      </div>
+
       <!-- ================= HOME ================= -->
       <section class="view on" id="view-home">
         <div class="toprow">
@@ -1589,6 +1624,36 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").then(function (r) { r.update(); }).catch(function () {});
   });
 }
+</script>
+<script>
+/* ===== Package update notice =====
+   This is ONLY for app-package updates (a new APK: icon, name, or shell
+   changes). Everyday app updates already arrive on their own from the site.
+   Maintainer: when a new package is published, replace null with an object
+   like { version: "1.1.0", note: "A new version of Sensory Shift is available." }
+   (note is optional). The banner then shows to everyone until they tap
+   "Later"; it stays hidden for that version and comes back for the next one.
+   Leave it as null when there is no package update to announce. */
+var PACKAGE_UPDATE = null;
+var PACKAGE_APK_URL = "https://aeiries.github.io/patio/Sensory-Shift.apk";
+(function () {
+  if (!PACKAGE_UPDATE || !PACKAGE_UPDATE.version) return;
+  var DISMISS_KEY = "sensory-shift-update-dismissed";
+  var dismissed = null;
+  try { dismissed = window.localStorage.getItem(DISMISS_KEY); } catch (e) {}
+  if (dismissed === String(PACKAGE_UPDATE.version)) return;
+  var banner = document.getElementById("pkgUpdateBanner");
+  if (!banner) return;
+  if (PACKAGE_UPDATE.note) {
+    document.getElementById("pkgUpdateText").textContent = PACKAGE_UPDATE.note;
+  }
+  document.getElementById("pkgUpdateBtn").setAttribute("href", PACKAGE_APK_URL);
+  banner.hidden = false;
+  document.getElementById("pkgUpdateLater").addEventListener("click", function () {
+    banner.hidden = true;
+    try { window.localStorage.setItem(DISMISS_KEY, String(PACKAGE_UPDATE.version)); } catch (e) {}
+  });
+})();
 </script>
 </body>
 </html>

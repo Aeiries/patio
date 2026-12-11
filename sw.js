@@ -1,4 +1,4 @@
-const CACHE = "sensory-shift-v2";
+const CACHE = "sensory-shift-v3";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-butterfly-192.png", "./icon-butterfly-512.png"];
 
 self.addEventListener("install", (event) => {
